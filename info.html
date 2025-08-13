@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Historia del Liverpool</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #9c9898; /* Fondo gris claro */
+    color: #222;
+    overflow-x: hidden;
+  }
+
+  header {
+    background: #c8102e;
+    color: white;
+    padding: 15px 20px;
+    position: relative;
+    font-size: 22px;
+    font-weight: bold;
+    animation: slideDownFade 0.6s ease forwards;
+  }
+
+  /* Botón de menú */
+  .menu-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 26px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: white;
+  }
+
+  /* Menú emergente */
+  .popup {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 55px;
+    background: white;
+    color: black;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    z-index: 100;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    min-width: 140px;
+  }
+
+  .popup.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .popup a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #0c0a0a;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+
+  .popup a:hover {
+    background: #f0f0f0;
+  }
+
+  /* Contenedor */
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 20px;
+    max-width: 800px;
+    margin: auto;
+  }
+
+  /* Animación de entrada */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  .team-image img, .trophies-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: transform 0.4s ease;
+  }
+
+  .team-image img:hover, .trophies-image img:hover {
+    transform: scale(1.05);
+  }
+
+  .history, .trophies {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  /* Animaciones */
+  @keyframes slideDownFade {
+    0% {opacity: 0; transform: translateY(-20px);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+
+  @keyframes fadeInUp {
+    to {opacity: 1; transform: translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  Historia del Liverpool
+  <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+  <div class="popup" id="popup">
+    <a href="index.html">Inicio</a>
+    <a href="info.html">Historia</a>
+    <a href="jugador.html">Jugadores</a>
+    <a href="uni.html">Uniformes</a>
+    <a href="partidos.html">Partidos</a>
+  </div>
+</header>
+
+<div class="content">
+  <div class="team-image fade-in" style="animation-delay: 0.3s;">
+    <img src="img5.jpg" alt="Equipo Liverpool completo" />
+  </div>
+  
+  <div class="history fade-in" style="animation-delay: 0.6s;">
+    <h2>Historia del Liverpool FC</h2>
+    <p>
+      El Liverpool Football Club, fundado en 1892, es uno de los equipos más icónicos y exitosos del fútbol inglés y mundial...
+    </p>
+  </div>
+
+  <!-- Nueva sección de trofeos -->
+  <div class="trophies-image fade-in" style="animation-delay: 0.9s;">
+    <img src="canpion.jpg" alt="Trofeos del Liverpool" />
+  </div>
+
+  <div class="trophies fade-in" style="animation-delay: 1.2s;">
+    <h2>Palmarés del Liverpool FC</h2>
+    <p>
+      A lo largo de su historia, el Liverpool ha ganado un total de <b>19 títulos de liga</b>, <b>6 Copas de Europa/Champions League</b> 
+      (1977, 1978, 1981, 1984, 2005, 2019), <b>3 Copas de la UEFA</b> y <b>4 Supercopas de Europa</b>.  
+      En competiciones nacionales, destacan sus <b>8 FA Cups</b> y <b>9 Copas de la Liga</b>.  
+      Cada trofeo representa una página dorada en la historia del club.
+    </p>
+  </div>
+</div>
+
+<script>
+  function toggleMenu() {
+    const popup = document.getElementById('popup');
+    popup.classList.toggle('show');
+  }
+
+  window.onclick = function(event) {
+    const popup = document.getElementById('popup');
+    if (!event.target.matches('.menu-btn')) {
+      popup.classList.remove('show');
+    }
+  }
+</script>
+
+</body>
+</html>
